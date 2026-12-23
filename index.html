@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f2042" />
+  <title>HILL RUSH – Extreme Hill Climbing Racing Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <!-- Phaser Canvas Container -->
+    <div id="game-container"></div>
+
+    <!-- Website / Menu UI Layer (separated from game engine) -->
+    <div id="ui-layer">
+      <!-- Top Navigation Bar -->
+      <header id="top-nav" class="top-nav">
+        <div class="nav-brand" data-nav="menu">
+          <span class="logo-badge">HR</span>
+          <span class="logo-text">HILL <em>RUSH</em></span>
+        </div>
+        <nav class="nav-links" id="nav-links">
+          <button class="nav-btn active" data-nav="menu">Home</button>
+          <button class="nav-btn" data-nav="play">Play</button>
+          <button class="nav-btn" data-nav="garage">Garage</button>
+          <button class="nav-btn" data-nav="maps">Maps</button>
+          <button class="nav-btn" data-nav="upgrades">Upgrades</button>
+          <button class="nav-btn" data-nav="stats">Stats</button>
+          <button class="nav-btn" data-nav="settings">Settings</button>
+        </nav>
+        <div class="nav-coins">
+          <span class="coin-icon">●</span>
+          <span id="nav-coin-count">0</span>
+        </div>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">☰</button>
+      </header>
+
+      <!-- Main Menu Screen -->
+      <section id="screen-menu" class="screen active">
+        <div class="menu-hero">
+          <div class="menu-logo">
+            <div class="logo-sub">EXTREME 2D RACING</div>
+            <h1>HILL <span>RUSH</span></h1>
+          </div>
+          <div class="menu-selected-info">
+            <span id="menu-vehicle-name">HILL CLIMBER JEEP</span>
+            <span class="dot">•</span>
+            <span id="menu-map-name">GREEN HILLS</span>
+          </div>
+          <div class="menu-actions">
+            <button class="btn btn-primary btn-xl" id="btn-play-now">▶ PLAY</button>
+            <div class="menu-grid-btns">
+              <button class="btn btn-secondary" data-nav="garage">🚗 Garage</button>
+              <button class="btn btn-secondary" data-nav="maps">🗺 Maps</button>
+              <button class="btn btn-secondary" data-nav="upgrades">🔧 Upgrades</button>
+              <button class="btn btn-secondary" data-nav="stats">📊 Stats</button>
+              <button class="btn btn-secondary" data-nav="settings">⚙ Settings</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Garage Screen -->
+      <section id="screen-garage" class="screen panel-screen">
+        <div class="panel-container">
+          <div class="panel-header">
+            <h2>🚗 Vehicle Garage</h2>
+            <button class="btn btn-small btn-secondary" data-nav="menu">✕ Close</button>
+          </div>
+          <div id="garage-grid" class="card-grid"></div>
+        </div>
+      </section>
+
+      <!-- Maps Screen -->
+      <section id="screen-maps" class="screen panel-screen">
+        <div class="panel-container">
+          <div class="panel-header">
+            <h2>🗺 Environments & Maps</h2>
+            <button class="btn btn-small btn-secondary" data-nav="menu">✕ Close</button>
+          </div>
+          <div id="maps-grid" class="card-grid"></div>
+        </div>
+      </section>
+
+      <!-- Upgrades Screen -->
+      <section id="screen-upgrades" class="screen panel-screen">
+        <div class="panel-container">
+          <div class="panel-header">
+            <h2>🔧 Upgrade Shop</h2>
+            <button class="btn btn-small btn-secondary" data-nav="menu">✕ Close</button>
+          </div>
+          <div class="upgrade-vehicle-banner">
+            <span>Upgrading:</span> <strong id="upgrade-vehicle-name">HILL CLIMBER JEEP</strong>
+            <button class="btn btn-small btn-accent" data-nav="garage">Change Vehicle</button>
+          </div>
+          <div id="upgrades-grid" class="card-grid upgrades-list"></div>
+        </div>
+      </section>
+
+      <!-- Statistics Screen -->
+      <section id="screen-stats" class="screen panel-screen">
+        <div class="panel-container">
+          <div class="panel-header">
+            <h2>📊 Player Statistics</h2>
+            <button class="btn btn-small btn-secondary" data-nav="menu">✕ Close</button>
+          </div>
+          <div id="stats-grid" class="stats-grid"></div>
+        </div>
+      </section>
+
+      <!-- Settings Screen -->
+      <section id="screen-settings" class="screen panel-screen">
+        <div class="panel-container narrow">
+          <div class="panel-header">
+            <h2>⚙ Settings</h2>
+            <button class="btn btn-small btn-secondary" data-nav="menu">✕ Close</button>
+          </div>
+          <div class="settings-list">
+            <div class="setting-row">
+              <label for="vol-master">Master Volume</label>
+              <input type="range" id="vol-master" min="0" max="1" step="0.05" value="0.8" />
+            </div>
+            <div class="setting-row">
+              <label for="vol-music">Music Volume</label>
+              <input type="range" id="vol-music" min="0" max="1" step="0.05" value="0.4" />
+            </div>
+            <div class="setting-row">
+              <label for="vol-sfx">SFX Volume</label>
+              <input type="range" id="vol-sfx" min="0" max="1" step="0.05" value="0.8" />
+            </div>
+            <div class="setting-row">
+              <label>Mute All Audio</label>
+              <button id="btn-toggle-mute" class="btn btn-small btn-secondary">🔊 Unmuted</button>
+            </div>
+            <div class="setting-divider"></div>
+            <div class="setting-row">
+              <div>
+                <strong>Reset Progress</strong>
+                <p class="muted">Deletes all coins, upgrades, vehicles, and stats.</p>
+              </div>
+              <button id="btn-reset-progress" class="btn btn-small btn-danger">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gameplay HUD -->
+      <div id="game-hud" class="game-hud hidden">
+        <div class="hud-top-left">
+          <div class="hud-pill"><span class="hud-label">DIST</span> <strong id="hud-distance">0m</strong></div>
+          <div class="hud-pill"><span class="hud-label">BEST</span> <strong id="hud-best">0m</strong></div>
+          <div class="hud-pill coin-pill"><span class="coin-icon">●</span> <strong id="hud-coins">0</strong></div>
+          <div class="hud-pill speed-pill"><strong id="hud-speed">0</strong> <span class="hud-label">km/h</span></div>
+        </div>
+        <div class="hud-top-right">
+          <div class="fuel-bar-wrap">
+            <span class="fuel-icon">⛽</span>
+            <div class="fuel-bar">
+              <div id="hud-fuel-fill" class="fuel-fill"></div>
+            </div>
+          </div>
+          <button id="btn-pause" class="hud-pause-btn" aria-label="Pause">⏸</button>
+        </div>
+        <div id="hud-notifications" class="hud-notifications"></div>
+        <!-- Mobile / Pointer Touch Controls -->
+        <div class="touch-controls">
+          <button id="ctrl-brake" class="pedal-btn brake" aria-label="Brake">
+            <span class="pedal-label">BRAKE</span>
+          </button>
+          <button id="ctrl-gas" class="pedal-btn gas" aria-label="Gas">
+            <span class="pedal-label">GAS</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="overlay-pause" class="overlay hidden">
+        <div class="modal-card">
+          <h2>PAUSED</h2>
+          <div class="modal-actions">
+            <button id="btn-resume" class="btn btn-primary">▶ Resume</button>
+            <button id="btn-pause-restart" class="btn btn-accent">↻ Restart</button>
+            <button id="btn-pause-settings" class="btn btn-secondary">⚙ Settings</button>
+            <button id="btn-pause-menu" class="btn btn-secondary">🏠 Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="overlay-gameover" class="overlay hidden">
+        <div class="modal-card">
+          <h2 id="go-reason" class="danger-text">DRIVER DOWN!</h2>
+          <div class="go-stats">
+            <div class="go-row"><span>Distance</span><strong id="go-distance">0m</strong></div>
+            <div class="go-row"><span>Best Distance</span><strong id="go-best">0m</strong></div>
+            <div class="go-row"><span>Coins Collected</span><strong id="go-coins">0</strong></div>
+            <div class="go-row"><span>Stunt Bonus</span><strong id="go-stunts">0</strong></div>
+            <div class="go-row"><span>Milestone Bonus</span><strong id="go-milestones">0</strong></div>
+            <div class="go-row total"><span>Total Earned</span><strong id="go-total">0</strong></div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-go-retry" class="btn btn-primary">↻ Retry</button>
+            <button id="btn-go-garage" class="btn btn-accent">🚗 Garage</button>
+            <button id="btn-go-menu" class="btn btn-secondary">🏠 Main Menu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
